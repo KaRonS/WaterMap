@@ -1,0 +1,15 @@
+services:
+  db:
+    build: ./db
+    environment:
+      POSTGRES_USER: water
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: water
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pgdata:
