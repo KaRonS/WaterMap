@@ -9,6 +9,7 @@ PARAMS = {
     "stateCd": "pa",
     "parameterCd": "00060",  # streamflow, cubic feet per second
     "siteStatus": "active",
+    "period": "P1D",
 }
 
 SCHEMA = """

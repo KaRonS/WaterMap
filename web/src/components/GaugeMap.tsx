@@ -6,8 +6,17 @@ import "mapbox-gl/dist/mapbox-gl.css";
 
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
 
-export default function GaugeMap() {
+export type SelectedGauge = { siteCode: string; name: string };
+
+type Props = { onSelect: (gauge: SelectedGauge) => void };
+
+export default function GaugeMap({ onSelect }: Props) {
   const container = useRef<HTMLDivElement>(null);
+  const onSelectRef = useRef(onSelect);
+
+  useEffect(() => {
+    onSelectRef.current = onSelect;
+  }, [onSelect]);
 
   useEffect(() => {
     if (!container.current) return;
@@ -36,14 +45,15 @@ export default function GaugeMap() {
 
       map.on("click", "gauges", (e) => {
         const feature = e.features?.[0] as unknown as
-          | { properties: { name: string; flow_cfs: number | null } }
+          | { properties: { site_code: string; name: string } }
           | undefined;
-        if (!feature) return;
-        const { name, flow_cfs } = feature.properties;
-        new mapboxgl.Popup()
-          .setLngLat(e.lngLat)
-          .setText(`${name}: ${flow_cfs ?? "n/a"} ft³/s`)
-          .addTo(map);
+        if (!feature) {
+          return;
+        }
+        onSelectRef.current({
+          siteCode: feature.properties.site_code,
+          name: feature.properties.name,
+        });
       });
       map.on("mouseenter", "gauges", () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", "gauges", () => (map.getCanvas().style.cursor = ""));

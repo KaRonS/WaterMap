@@ -1,9 +1,9 @@
-import GaugeMap from "@/components/GaugeMap";
+import GaugeExplorer from "@/components/GaugeExplorer";
 
 export default function Home() {
   return (
     <main>
-      <GaugeMap />
+      <GaugeExplorer />
     </main>
   );
 }
